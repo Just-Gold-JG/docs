@@ -178,6 +178,10 @@ sequenceDiagram
 
 Endpoints are region-specific (currently UAE). Additional regional endpoints may be introduced in the future — your onboarding team will provide the correct base URL for your region.
 
+## API status
+
+Check live service health, incidents, and scheduled maintenance on the [JustGold Status page](https://justgold.instatus.com/). Subscribe to updates there to be notified of incidents.
+
 ## Numeric values
 
 All currency amounts (e.g. `total`, `vat`, `platformFee`, `grandTotal`, `price`, `quotedPrice`) and metal quantities (e.g. `quantity`) are returned as **strings**, not numbers, to preserve precision. Do not parse them with native floating-point types — use an arbitrary-precision decimal library such as [decimal.js](https://mikemcl.github.io/decimal.js/) for any arithmetic or display formatting.

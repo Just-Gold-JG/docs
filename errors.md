@@ -38,3 +38,5 @@ JustGold APIs use standard HTTP response codes.
 | `rate_limited` | Request volume exceeded the allocated limit. |
 
 When troubleshooting, log the request path, timestamp, raw body, and your generated signature on your backend. Never log the `client_secret`.
+
+If you see repeated `5xx` responses or timeouts, check the [JustGold Status page](https://justgold.instatus.com/) for ongoing incidents.
