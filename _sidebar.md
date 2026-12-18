@@ -13,6 +13,7 @@
   * [Customers](api/customers)
   * [Prices](api/prices)
   * [Buy](api/buy)
+  * [Hosted Checkout (Payments)](api/hosted-checkout)
   * [Sell](api/sell)
   * [Products](api/products)
   * [Delivery](api/delivery)

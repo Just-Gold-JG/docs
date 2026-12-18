@@ -88,6 +88,8 @@ sequenceDiagram
     end
 ```
 
+No payment system of your own? Use [Hosted Checkout](api/hosted-checkout.md): JustGold opens a card payment page for the pending Buy and completes the order when it is paid, in place of the payment steps above.
+
 ### Sell sequence
 
 ```mermaid
