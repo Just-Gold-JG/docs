@@ -1047,9 +1047,12 @@ Either:
   "id": "682710cc3f1b2c7a9d5e1111",
   "name": "Just Gold",
   "code": "JG",
-  "currency": "AED"
+  "currency": "AED",
+  "hostedCheckout": false
 }
 ```
+
+`hostedCheckout` is `true` when JustGold has set up [hosted checkout](api/hosted-checkout.md) (card payment pages) for your organization.
 
 #### Responses
 

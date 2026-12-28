@@ -101,7 +101,7 @@ POST /v1/buy
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `quoteId` | string | Yes | Quote identifier returned by the buy preview endpoint. Must be a UUID. |
-| `status` | string | No | Initial transaction status. One of `Pending`, `Completed`, `Failed`, `Cancelled`. Defaults to `Pending`. |
+| `status` | string | No | Initial transaction status. One of `Pending`, `Completed`, `Failed`, `Cancelled`. Defaults to `Pending`. If JustGold takes payment for your organization ([Hosted Checkout](api/hosted-checkout.md)), only `Pending` is accepted. |
 | `paymentReference` | string | No | Reference identifier for the customer's payment (e.g. payment gateway transaction ID). |
 | `paymentMethod` | string | No | Payment method used by the customer (e.g. `Card`, `BankTransfer`, `Cash`). |
 | `subOrgCode` | string | No | Sub-organization code to attribute the transaction to, if your organization has sub-organizations. If omitted, the quote's root organization is used. |
@@ -162,6 +162,7 @@ The customer is the one identified by `customerIdentifier` during the buy previe
 | `400 Bad Request` | Request payload is invalid or `quoteId` is missing. |
 | `401 Unauthorized` | Organization context was not found for the authenticated partner. |
 | `404 Not Found` | Organization was not found. |
+| `409 Conflict` | `status` other than `Pending` from an organization JustGold takes payment for (`errors.payment.hostedCheckoutStatusLocked`). |
 | `410 Gone` | Quote has expired. |
 | `429 Too Many Requests` | Rate limit exceeded. Retry later. |
 | `500 Internal Server Error` | An unexpected error occurred on the JustGold side. |

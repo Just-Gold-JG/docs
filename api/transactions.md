@@ -160,6 +160,8 @@ Updates a transaction status using the transaction identifier.
 
 Transactions are usually created in `Pending` status. After processing the transaction, the partner should call this endpoint with the final status.
 
+If JustGold takes payment for your organization ([Hosted Checkout](api/hosted-checkout.md)), JustGold sets the status of your Buy orders, and this endpoint refuses them with `409`. Your Sell and Delivery orders are updated here as usual.
+
 #### Endpoint
 
 ```http
@@ -270,5 +272,6 @@ See [Authentication](api/authentication.md) and [Request Signing](api/request-si
 | `400 Bad Request` | Request payload is invalid, `transactionId` is invalid, or `status` is invalid. |
 | `401 Unauthorized` | Organization context was not found for the authenticated partner. |
 | `404 Not Found` | Transaction was not found. |
+| `409 Conflict` | The order is a Buy JustGold takes payment for (`errors.payment.hostedCheckoutStatusLocked`). |
 | `429 Too Many Requests` | Rate limit exceeded. Retry later. |
 | `500 Internal Server Error` | An unexpected error occurred on the JustGold side. |
